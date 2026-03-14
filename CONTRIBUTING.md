@@ -1,20 +1,20 @@
-# Contributing to DNDHUBS DOMSpec
+# Contributing to @dndhub/types
 
-First off, thank you for considering contributing to DNDHUBS DOMSpec! 🎉
+First off, thank you for considering contributing to @dndhub/types! 🎉
 
 ## Code of Conduct
 
-This project and everyone participating in it is governed by the [DNDHUBS DOMSpec Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
+This project and everyone participating in it is governed by the [DNDHUBS Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
 ## How Can I Contribute?
 
 ### 🐛 Reporting Bugs
 
-Before creating bug reports, please check existing issues at `https://github.com/dndhubs/taxonomy/issues`. When creating a bug report, include as many details as possible using our issue template.
+Before creating bug reports, please check existing issues at `https://github.com/dndhubs/types/issues`. When creating a bug report, include as many details as possible using our issue template.
 
 ### 💡 Suggesting Enhancements
 
-Enhancement suggestions are tracked as GitHub issues at `https://github.com/dndhubs/taxonomy/issues`. When creating an enhancement suggestion, include:
+Enhancement suggestions are tracked as GitHub issues at `https://github.com/dndhubs/types/issues`. When creating an enhancement suggestion, include:
 - A clear and descriptive title
 - A detailed description of the proposed enhancement
 - Examples of how it would be used
@@ -22,7 +22,7 @@ Enhancement suggestions are tracked as GitHub issues at `https://github.com/dndh
 
 ### 🔧 Pull Requests
 
-1. Fork the repo at `https://github.com/dndhubs/taxonomy` and create your branch from `main`.
+1. Fork the repo at `https://github.com/dndhubs/types` and create your branch from `main`.
 2. If you've added code, add tests.
 3. Ensure the test suite passes.
 4. Make sure your code lints.
@@ -32,66 +32,86 @@ Enhancement suggestions are tracked as GitHub issues at `https://github.com/dndh
 
 ```bash
 # Clone your fork
-git clone https://github.com/dndhubs/taxonomy.git
-cd domspec
+git clone https://github.com/dndhubs/types.git
+cd types
 
 # Install dependencies
 npm install
 
-# Run tests
-npm test
+# Type-check
+npm run typecheck
 
-# Build documentation
-npm run build:docs
+# Lint
+npm run lint
 
-# Serve documentation locally
-npm run serve:docs
+# Build
+npm run build
 ```
 
-## Taxonomy Contributions
-When contributing to the DNDHUBS DOMSpec taxonomy:
+## Types Contributions
 
-- Follow the existing patterns in `src/taxonomy/`.
-- Include comprehensive documentation with JSDoc, following rules in `taxonomy-rules.md`.
-- Add examples for new categories.
-- Ensure backward compatibility.
+When contributing to the @dndhub/types library:
 
-Example:
+- Follow the exact naming, structure, and documentation rules in **[DNDHUB_TERMINOLOGY_STANDARDS.md](./DNDHUB_TERMINOLOGY_STANDARDS.md)**.
+- Every exported symbol **must** use the JSDoc template defined in section 23 of the terminology guide.
+- Prefer `type` for unions and simple shapes, `interface` for extensible schemas.
+- Include practical examples (preferably in the context of Fluxr, DataOrb, or Trakrr).
+- Ensure full backward compatibility.
+
+**Example** (following the official terminology standards):
 
 ```typescript
-// Good taxonomy addition
-type NewCategoryTaxonomy = CoreNewCategory | CustomNewCategory;
-type CoreNewCategory = 'education' | 'entertainment';
-type CustomNewCategory = string & { __newCategory?: 'CustomNewCategory' };
+// Schema (interface – extensible)
+export interface UserSchema {
+  id: string;
+  email: string;
+  name?: string;
+  createdAt: number;
+}
 
 /**
- * @see https://github.com/dndhubs/taxonomy/blob/main/src/taxonomy/new-category-taxonomy.ts
- * @see https://github.com/dndhubs/taxonomy/wiki/NewCategoryTaxonomy
- * @see https://github.com/dndhubs/taxonomy/discussions/new?category=general&title=Feedback%20on%20NewCategoryTaxonomy
- * - 'education': Educational resources and learning materials
- * - 'entertainment': Media and entertainment content
+ * @see https://github.com/dndhubs/types/blob/main/src/schema/user-schema.ts
+ * @see https://github.com/dndhubs/types/wiki/UserSchema
+ * @see https://github.com/dndhubs/types/discussions/new?category=general&title=Feedback%20on%20UserSchema
+ *
+ * Core user data structure used for validation, persistence, and audit events across the DNDHUBS ecosystem.
+ *
+ * @example
+ * const user: UserSchema = {
+ *   id: 'nid_abc123',
+ *   email: 'user@dndhubs.com',
+ *   name: 'Alex Rivera',
+ *   createdAt: Date.now()
+ * };
  */
+
+// Type (union – for state or response shapes)
+export type AuthState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'authenticated'; user: UserSchema }
+  | { status: 'error'; message: string; code?: number };
 ```
 
 ## Commit Guidelines
+
 We follow Conventional Commits:
 
-- feat: New feature
-- fix: Bug fix
-- docs: Documentation changes
-- style: Code style changes (formatting, etc)
-- refactor: Code refactoring
-- test: Adding tests
-- chore: Maintenance tasks
+- `feat:` New feature
+- `fix:` Bug fix
+- `docs:` Documentation changes
+- `style:` Code style changes (formatting, etc.)
+- `refactor:` Code refactoring
+- `test:` Adding tests
+- `chore:` Maintenance tasks
 
 Example:
-
 ```
-feat: add healthcare taxonomy category
+feat: add UserSchema and AuthState types
 
-- Add healthcare resource types
-- Include HL7 compliance notes
-- Add usage examples
+- Follow DNDHUB_TERMINOLOGY_STANDARDS.md
+- Include full JSDoc with @see links
+- Add practical Fluxr/DataOrb usage example
 ```
 
 ## Documentation Style Guide
@@ -99,16 +119,18 @@ feat: add healthcare taxonomy category
 - Use Markdown for all documentation.
 - Include code examples where applicable.
 - Keep language clear and concise.
-- Add navigation links between related topics in the wiki (`https://github.com/dndhubs/taxonomy/wiki`).
+- Add navigation links between related topics in the wiki (`https://github.com/dndhubs/types/wiki`).
 
 ## Questions?
-Feel free to open an issue with the question label or start a discussion at `https://github.com/dndhubs/taxonomy/discussions`.
+
+Feel free to open an issue with the question label or start a discussion at `https://github.com/dndhubs/types/discussions`.
 
 ## Recognition
+
 Contributors will be recognized in:
 
-- The project README (`https://github.com/dndhubs/taxonomy/blob/main/README.md`)
+- The project README (`https://github.com/dndhubs/types/blob/main/README.md`)
 - Release notes
-- Our documentation site (`https://dndhubs.com/docs/taxonomy`)
+- Our documentation site (`https://dndhubs.com/docs/types`)
 
-Thank you for contributing to DNDHUBS DOMSpec, managed by DNDHUBS LIMITED! 🚀
+Thank you for contributing to @dndhub/types, managed by DNDHUBS LIMITED! 🚀
