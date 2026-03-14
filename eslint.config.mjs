@@ -6,7 +6,7 @@ export default [
     ignores: ["dist/**", "node_modules/**"]
   },
   {
-    files: ["src/**/*.d.ts"],
+    files: ["src/**/*.ts"],
     languageOptions: {
       parser: tsparser,
       parserOptions: { ecmaVersion: "latest", sourceType: "module" }
