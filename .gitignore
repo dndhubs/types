@@ -17,6 +17,8 @@
 .env.test.local
 .env.production.local
 .eslintcache
+.gitignore
+tsconfig.tsbuildinfo
 
 /.idea
 /.vscode
